@@ -1,0 +1,71 @@
+name: Sync Formulas
+
+on:
+  repository_dispatch:
+    types: [release-published]
+  workflow_dispatch:
+    inputs:
+      formula:
+        description: "Single formula name to sync (leave empty to sync all)"
+        required: false
+        default: ""
+      tag:
+        description: "Explicit release tag (e.g. v0.1.0; requires formula)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-formulas
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Sync formulas from GitHub Releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DISPATCH_FORMULA: ${{ github.event.client_payload.formula || github.event.inputs.formula || '' }}
+          DISPATCH_TAG: ${{ github.event.client_payload.tag || github.event.inputs.tag || '' }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "$DISPATCH_FORMULA" ]]; then
+            args+=(--only "$DISPATCH_FORMULA")
+          fi
+          if [[ -n "$DISPATCH_TAG" ]]; then
+            args+=(--tag "$DISPATCH_TAG")
+          fi
+          node scripts/sync-formulas.mjs "${args[@]}"
+
+      - name: Validate Ruby syntax
+        run: |
+          set -euo pipefail
+          for f in Formula/*.rb; do
+            ruby -c "$f"
+          done
+
+      - name: Commit and push updated formulas
+        run: |
+          set -euo pipefail
+          if git diff --quiet Formula/; then
+            echo "No formula changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/*.rb
+          changed="$(git diff --cached --name-only Formula/ | sed 's|^Formula/||; s|\.rb$||' | paste -sd ', ' -)"
+          git commit -m "chore(formula): sync ${changed}"
+          git push origin HEAD:main

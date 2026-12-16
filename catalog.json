@@ -1,0 +1,46 @@
+{
+  "formulas": [
+    {
+      "name": "tea-mcp",
+      "className": "TeaMcp",
+      "repo": "futuretea/tea-mcp",
+      "bin": "tea-mcp",
+      "desc": "Cross-platform Rust CLI client for the Model Context Protocol (MCP)",
+      "license": "Apache-2.0",
+      "archives": {
+        "darwin_arm64": "tea-mcp-{tag}-aarch64-apple-darwin.tar.gz",
+        "darwin_x64": "tea-mcp-{tag}-x86_64-apple-darwin.tar.gz",
+        "linux_arm64": "tea-mcp-{tag}-aarch64-unknown-linux-gnu.tar.gz",
+        "linux_x64": "tea-mcp-{tag}-x86_64-unknown-linux-gnu.tar.gz"
+      }
+    },
+    {
+      "name": "tea-guard",
+      "className": "TeaGuard",
+      "repo": "futuretea/tea-guard",
+      "bin": "tea-guard",
+      "desc": "Cross-language repository entropy control and architecture gate CLI",
+      "license": "Apache-2.0",
+      "archives": {
+        "darwin_arm64": "tea-guard-{tag}-darwin-arm64.tar.gz",
+        "darwin_x64": "tea-guard-{tag}-darwin-x64.tar.gz",
+        "linux_arm64": "tea-guard-{tag}-linux-arm64-gnu.tar.gz",
+        "linux_x64": "tea-guard-{tag}-linux-x64-gnu.tar.gz"
+      }
+    },
+    {
+      "name": "tea-workflow",
+      "className": "TeaWorkflow",
+      "repo": "futuretea/tea-workflow",
+      "bin": "tea-workflow",
+      "desc": "Declarative passive control-plane CLI for engineering delivery workflows",
+      "license": "Apache-2.0",
+      "archives": {
+        "darwin_arm64": "tea-workflow-{tag}-darwin-arm64.tar.gz",
+        "darwin_x64": "tea-workflow-{tag}-darwin-x64.tar.gz",
+        "linux_arm64": "tea-workflow-{tag}-linux-arm64-gnu.tar.gz",
+        "linux_x64": "tea-workflow-{tag}-linux-x64-gnu.tar.gz"
+      }
+    }
+  ]
+}

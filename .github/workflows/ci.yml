@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Validate catalog.json, script syntax, and Formula Ruby syntax
+        run: |
+          set -euo pipefail
+          node -e 'JSON.parse(require("fs").readFileSync("catalog.json", "utf8"))'
+          node --check scripts/sync-formulas.mjs
+          for f in Formula/*.rb; do
+            ruby -c "$f"
+          done
+
+  brew-test:
+    needs: syntax
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install and test all formulas from checkout
+        run: |
+          set -euo pipefail
+          tap_dir="$(brew --repository)/Library/Taps/futuretea/homebrew-tap"
+          mkdir -p "$(dirname "$tap_dir")"
+          ln -sfn "$PWD" "$tap_dir"
+          for f in Formula/*.rb; do
+            name="$(basename "$f" .rb)"
+            echo "=== Installing and testing futuretea/tap/$name ==="
+            brew install "futuretea/tap/$name"
+            brew test "futuretea/tap/$name"
+          done
