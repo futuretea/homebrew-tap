@@ -59,13 +59,14 @@ jobs:
       - name: Commit and push updated formulas
         run: |
           set -euo pipefail
-          if git diff --quiet Formula/; then
+          git add Formula/*.rb
+          if git diff --cached --quiet Formula/; then
             echo "No formula changes detected."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Formula/*.rb
           changed="$(git diff --cached --name-only Formula/ | sed 's|^Formula/||; s|\.rb$||' | paste -sd ', ' -)"
           git commit -m "chore(formula): sync ${changed}"
+          git pull --rebase origin main
           git push origin HEAD:main

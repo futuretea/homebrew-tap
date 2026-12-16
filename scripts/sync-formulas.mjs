@@ -11,10 +11,11 @@ const CATALOG_PATH = path.join(ROOT_DIR, "catalog.json");
 const FORMULA_DIR = path.join(ROOT_DIR, "Formula");
 
 const SHA256_RE = /^[0-9a-f]{64}$/;
-const SEMVER_TAG_RE = /^v(\d+\.\d+\.\d+)$/;
+const SEMVER_TAG_RE = /^v(\d+)\.(\d+)\.(\d+)$/;
+const FORMULA_VERSION_RE = /^\s*version\s+"(\d+)\.(\d+)\.(\d+)"/m;
 
 function parseArgs(argv) {
-  const opts = { only: null, tag: null, check: false };
+  const opts = { only: null, tag: null, check: false, allowDowngrade: false };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--only") {
@@ -25,8 +26,12 @@ function parseArgs(argv) {
       if (!opts.tag) throw new Error("--tag requires a release tag (e.g. v0.1.0)");
     } else if (arg === "--check") {
       opts.check = true;
+    } else if (arg === "--allow-downgrade") {
+      opts.allowDowngrade = true;
     } else if (arg === "-h" || arg === "--help") {
-      console.log("Usage: node scripts/sync-formulas.mjs [--only <name>] [--tag <vX.Y.Z>] [--check]");
+      console.log(
+        "Usage: node scripts/sync-formulas.mjs [--only <name>] [--tag <vX.Y.Z>] [--check] [--allow-downgrade]"
+      );
       process.exit(0);
     } else {
       throw new Error(`Unknown argument: ${arg}`);
@@ -38,9 +43,10 @@ function parseArgs(argv) {
   return opts;
 }
 
-function githubHeaders(accept = "application/vnd.github+json") {
+function githubApiHeaders() {
   const headers = {
-    Accept: accept,
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
     "User-Agent": "futuretea-homebrew-tap-sync",
   };
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
@@ -51,19 +57,39 @@ function githubHeaders(accept = "application/vnd.github+json") {
 }
 
 async function fetchJson(url) {
-  const res = await fetch(url, { headers: githubHeaders() });
+  const res = await fetch(url, { headers: githubApiHeaders() });
   if (!res.ok) {
     throw new Error(`GitHub API request failed (${res.status}) for ${url}: ${await res.text()}`);
   }
   return res.json();
 }
 
-async function fetchText(url) {
-  const res = await fetch(url, { headers: githubHeaders("application/octet-stream") });
+async function fetchPublicText(url) {
+  const res = await fetch(url, {
+    headers: { "User-Agent": "futuretea-homebrew-tap-sync" },
+  });
   if (!res.ok) {
     throw new Error(`Download failed (${res.status}) for ${url}`);
   }
   return res.text();
+}
+
+function parseSemver(versionStr) {
+  const m = /^(\d+)\.(\d+)\.(\d+)$/.exec(versionStr);
+  if (!m) return null;
+  return [Number(m[1]), Number(m[2]), Number(m[3])];
+}
+
+function compareSemver(a, b) {
+  for (let i = 0; i < 3; i++) {
+    if (a[i] !== b[i]) return a[i] - b[i];
+  }
+  return 0;
+}
+
+function extractFormulaVersion(content) {
+  const m = FORMULA_VERSION_RE.exec(content);
+  return m ? `${m[1]}.${m[2]}.${m[3]}` : null;
 }
 
 async function fetchRelease(repo, explicitTag) {
@@ -78,7 +104,11 @@ async function fetchRelease(repo, explicitTag) {
   if (!match) {
     throw new Error(`Release tag '${release.tag_name}' for ${repo} does not match stable vX.Y.Z`);
   }
-  return { release, tag: release.tag_name, version: match[1] };
+  return {
+    release,
+    tag: release.tag_name,
+    version: `${match[1]}.${match[2]}.${match[3]}`,
+  };
 }
 
 function parseChecksums(raw) {
@@ -92,19 +122,29 @@ function parseChecksums(raw) {
     }
     const sha = m[1].toLowerCase();
     const filename = path.posix.basename(m[2].trim());
+    if (map.has(filename)) {
+      throw new Error(`Duplicate asset entry '${filename}' in SHA256SUMS.txt`);
+    }
     map.set(filename, sha);
   }
   return map;
 }
 
-function resolvePlatformAsset(entry, tag, checksums, key) {
+function resolvePlatformAsset(entry, tag, releaseAssets, checksums, key) {
   const filename = entry.archives[key].replaceAll("{tag}", tag);
   const sha256 = checksums.get(filename);
   if (!sha256 || !SHA256_RE.test(sha256)) {
     throw new Error(`Missing or invalid SHA256 for ${entry.name} asset '${filename}'`);
   }
-  const url = `https://github.com/${entry.repo}/releases/download/${tag}/${filename}`;
-  return { url, sha256 };
+  const asset = releaseAssets.find((a) => a.name === filename);
+  if (!asset || !asset.browser_download_url) {
+    throw new Error(`Asset '${filename}' listed in SHA256SUMS.txt is missing from release ${tag} of ${entry.repo}`);
+  }
+  const expectedUrl = `https://github.com/${entry.repo}/releases/download/${tag}/${filename}`;
+  if (asset.browser_download_url !== expectedUrl) {
+    throw new Error(`Unexpected download URL for '${filename}': ${asset.browser_download_url}`);
+  }
+  return { url: asset.browser_download_url, sha256 };
 }
 
 function renderFormula(entry, version, assets) {
@@ -165,23 +205,36 @@ async function main() {
 
   for (const entry of entries) {
     const { release, tag, version } = await fetchRelease(entry.repo, opts.tag);
-    const sumsAsset = (release.assets || []).find((a) => a.name === "SHA256SUMS.txt");
-    if (!sumsAsset) {
+    const outPath = path.join(FORMULA_DIR, `${entry.name}.rb`);
+    const existing = fs.existsSync(outPath) ? fs.readFileSync(outPath, "utf8") : "";
+    const existingVersion = extractFormulaVersion(existing);
+
+    if (
+      existingVersion &&
+      !opts.allowDowngrade &&
+      compareSemver(parseSemver(version), parseSemver(existingVersion)) < 0
+    ) {
+      throw new Error(
+        `Refusing to downgrade Formula/${entry.name}.rb from ${existingVersion} to ${version} (pass --allow-downgrade to override)`
+      );
+    }
+
+    const releaseAssets = release.assets || [];
+    const sumsAsset = releaseAssets.find((a) => a.name === "SHA256SUMS.txt");
+    if (!sumsAsset || !sumsAsset.browser_download_url) {
       throw new Error(`Release ${tag} of ${entry.repo} is missing SHA256SUMS.txt`);
     }
-    const sumsText = await fetchText(sumsAsset.browser_download_url);
+    const sumsText = await fetchPublicText(sumsAsset.browser_download_url);
     const checksums = parseChecksums(sumsText);
 
     const assets = {
-      darwin_arm64: resolvePlatformAsset(entry, tag, checksums, "darwin_arm64"),
-      darwin_x64: resolvePlatformAsset(entry, tag, checksums, "darwin_x64"),
-      linux_arm64: resolvePlatformAsset(entry, tag, checksums, "linux_arm64"),
-      linux_x64: resolvePlatformAsset(entry, tag, checksums, "linux_x64"),
+      darwin_arm64: resolvePlatformAsset(entry, tag, releaseAssets, checksums, "darwin_arm64"),
+      darwin_x64: resolvePlatformAsset(entry, tag, releaseAssets, checksums, "darwin_x64"),
+      linux_arm64: resolvePlatformAsset(entry, tag, releaseAssets, checksums, "linux_arm64"),
+      linux_x64: resolvePlatformAsset(entry, tag, releaseAssets, checksums, "linux_x64"),
     };
 
     const rendered = renderFormula(entry, version, assets);
-    const outPath = path.join(FORMULA_DIR, `${entry.name}.rb`);
-    const existing = fs.existsSync(outPath) ? fs.readFileSync(outPath, "utf8") : "";
 
     if (existing === rendered) {
       console.log(`OK (up to date): Formula/${entry.name}.rb @ ${version}`);
