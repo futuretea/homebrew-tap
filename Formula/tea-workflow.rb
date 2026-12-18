@@ -1,30 +1,30 @@
 class TeaWorkflow < Formula
   desc "Declarative passive control-plane CLI for engineering delivery workflows"
   homepage "https://github.com/futuretea/tea-workflow"
-  version "0.2.0"
+  version "0.3.1"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/futuretea/tea-workflow/releases/download/v0.2.0/tea-workflow-v0.2.0-darwin-arm64.tar.gz"
-      sha256 "f5a0c4e36254fe5e7a83cdacd33a0bd1dbadaa853efd4169eb318e84433a6aee"
+      url "https://github.com/futuretea/tea-workflow/releases/download/v0.3.1/tea-workflow-v0.3.1-darwin-arm64.tar.gz"
+      sha256 "8f7f0dc47b90d3a41e7733d17fb492f451ccce1b53041e8f17105923c63a8f33"
     end
 
     on_intel do
-      url "https://github.com/futuretea/tea-workflow/releases/download/v0.2.0/tea-workflow-v0.2.0-darwin-x64.tar.gz"
-      sha256 "44df68356c7cac31d1bce8518daf49a57956c5eef39b7cd7906b9c6a596dccd2"
+      url "https://github.com/futuretea/tea-workflow/releases/download/v0.3.1/tea-workflow-v0.3.1-darwin-x64.tar.gz"
+      sha256 "77c7eec241eefcf637c83e26277e4661c88a30528a6f1a45f57754818925cf65"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/futuretea/tea-workflow/releases/download/v0.2.0/tea-workflow-v0.2.0-linux-arm64-gnu.tar.gz"
-      sha256 "44e2fdcf078f868821df4b3399f7e9739284141766c8414d1f04fad46b0b9ee8"
+      url "https://github.com/futuretea/tea-workflow/releases/download/v0.3.1/tea-workflow-v0.3.1-linux-arm64-gnu.tar.gz"
+      sha256 "a119c7e54a3c1dc76af0a7bda83fb44dcb94ba9d0a0ec0eb0c481ecd2557e626"
     end
 
     on_intel do
-      url "https://github.com/futuretea/tea-workflow/releases/download/v0.2.0/tea-workflow-v0.2.0-linux-x64-gnu.tar.gz"
-      sha256 "52aebb93b28045f908cfd30efb361f3d4fa066f0265c3f91b0e280295b368687"
+      url "https://github.com/futuretea/tea-workflow/releases/download/v0.3.1/tea-workflow-v0.3.1-linux-x64-gnu.tar.gz"
+      sha256 "8566e986a274e426d649e4f0f4e6d3ff5fb8d99e17edae56ab0d76bf62f6bdd4"
     end
   end
 
