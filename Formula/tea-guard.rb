@@ -1,30 +1,30 @@
 class TeaGuard < Formula
   desc "Cross-language repository entropy control and architecture gate CLI"
   homepage "https://github.com/futuretea/tea-guard"
-  version "0.10.1"
+  version "0.11.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/futuretea/tea-guard/releases/download/v0.10.1/tea-guard-v0.10.1-darwin-arm64.tar.gz"
-      sha256 "c693292c65645f19c58de68d967906bde6bf4b0a1dc5296fed739f156564447a"
+      url "https://github.com/futuretea/tea-guard/releases/download/v0.11.0/tea-guard-v0.11.0-darwin-arm64.tar.gz"
+      sha256 "54593a58e50adf07555349fec2a04bcb2f58c351bda79189be6be71dea002eec"
     end
 
     on_intel do
-      url "https://github.com/futuretea/tea-guard/releases/download/v0.10.1/tea-guard-v0.10.1-darwin-x64.tar.gz"
-      sha256 "076fef10c4abe13ed1a04a46cc56dbf2e8109982093ddf9871bffeeaa192a879"
+      url "https://github.com/futuretea/tea-guard/releases/download/v0.11.0/tea-guard-v0.11.0-darwin-x64.tar.gz"
+      sha256 "cd0237f32aab8187ebe428cb9625f0c7edfc1c3d05aafbac1c3238204ee977bd"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/futuretea/tea-guard/releases/download/v0.10.1/tea-guard-v0.10.1-linux-arm64-gnu.tar.gz"
-      sha256 "fc679b8a5eb1089c95e71858f487ac6ade5c267d584ba76c3c1b3d1c01dd8a89"
+      url "https://github.com/futuretea/tea-guard/releases/download/v0.11.0/tea-guard-v0.11.0-linux-arm64-gnu.tar.gz"
+      sha256 "0b9c0635073fbeb169f8f4d8331aaa3cf89e58354272e841d3d178fd5d8c122b"
     end
 
     on_intel do
-      url "https://github.com/futuretea/tea-guard/releases/download/v0.10.1/tea-guard-v0.10.1-linux-x64-gnu.tar.gz"
-      sha256 "e5ba5b75fc9bd1fdfd7d1790deef70f33a112078084a71968a688a180e443cb8"
+      url "https://github.com/futuretea/tea-guard/releases/download/v0.11.0/tea-guard-v0.11.0-linux-x64-gnu.tar.gz"
+      sha256 "9c3c9af67fd5c097d2e47f59d5c05a088ed450b101fb2895a5722fbf53a4b416"
     end
   end
 
