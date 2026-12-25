@@ -1,30 +1,30 @@
 class TeaMcp < Formula
   desc "Cross-platform Rust CLI client for the Model Context Protocol (MCP)"
   homepage "https://github.com/futuretea/tea-mcp"
-  version "0.1.3"
+  version "0.2.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/futuretea/tea-mcp/releases/download/v0.1.3/tea-mcp-v0.1.3-aarch64-apple-darwin.tar.gz"
-      sha256 "9aca491b89efbbf986bc58c4d586c4ae0fa399c8bba7340ba12398786faf3c9e"
+      url "https://github.com/futuretea/tea-mcp/releases/download/v0.2.0/tea-mcp-v0.2.0-aarch64-apple-darwin.tar.gz"
+      sha256 "70c91a1b986c968b8a8919a727d282f74730a7cdaca7e4676e0a2a16677524c5"
     end
 
     on_intel do
-      url "https://github.com/futuretea/tea-mcp/releases/download/v0.1.3/tea-mcp-v0.1.3-x86_64-apple-darwin.tar.gz"
-      sha256 "181aba209f72c66cd9c8425c442924b1ca4abf96edf52594f5c4115675ab80b1"
+      url "https://github.com/futuretea/tea-mcp/releases/download/v0.2.0/tea-mcp-v0.2.0-x86_64-apple-darwin.tar.gz"
+      sha256 "36df59c43eb5c5867bd275459214550dccb69c68ae9b053dbdb8231857e1e23b"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/futuretea/tea-mcp/releases/download/v0.1.3/tea-mcp-v0.1.3-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "806cb4b5b9455fbb1b8efeff6010e531e7439df32e618ecc300244d73ddef37b"
+      url "https://github.com/futuretea/tea-mcp/releases/download/v0.2.0/tea-mcp-v0.2.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "d246e6cbcfafa56d8383ef8eb4a46c729ee35782557c4329d5991bd87ceeb1e7"
     end
 
     on_intel do
-      url "https://github.com/futuretea/tea-mcp/releases/download/v0.1.3/tea-mcp-v0.1.3-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "6eb80e64b5d95ce7431556875e296f08ca04165e5082ac012f999b358c7415a3"
+      url "https://github.com/futuretea/tea-mcp/releases/download/v0.2.0/tea-mcp-v0.2.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "2a755521e8172c6a50dd6ac08b2bad9e6ecaf6b1115590cc9ec2d51abd9dba26"
     end
   end
 
