@@ -15,6 +15,20 @@
       }
     },
     {
+      "name": "tea-memory",
+      "className": "TeaMemory",
+      "repo": "futuretea/tea-memory",
+      "bin": "tea-memory",
+      "desc": "Local semantic memory service and CLI for AI coding agents",
+      "license": "MIT",
+      "archives": {
+        "darwin_arm64": "tea-memory-{tag}-darwin-arm64.tar.gz",
+        "darwin_x64": "tea-memory-{tag}-darwin-x64.tar.gz",
+        "linux_arm64": "tea-memory-{tag}-linux-arm64.tar.gz",
+        "linux_x64": "tea-memory-{tag}-linux-x64.tar.gz"
+      }
+    },
+    {
       "name": "tea-guard",
       "className": "TeaGuard",
       "repo": "futuretea/tea-guard",
