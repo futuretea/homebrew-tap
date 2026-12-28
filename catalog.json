@@ -15,6 +15,20 @@
       }
     },
     {
+      "name": "tea-mcp-cred-obot",
+      "className": "TeaMcpCredObot",
+      "repo": "futuretea/tea-mcp",
+      "bin": "tea-mcp-cred-obot",
+      "desc": "Standalone Obot device-code credential provider plugin for tea-mcp",
+      "license": "Apache-2.0",
+      "archives": {
+        "darwin_arm64": "tea-mcp-cred-obot-{tag}-aarch64-apple-darwin.tar.gz",
+        "darwin_x64": "tea-mcp-cred-obot-{tag}-x86_64-apple-darwin.tar.gz",
+        "linux_arm64": "tea-mcp-cred-obot-{tag}-aarch64-unknown-linux-gnu.tar.gz",
+        "linux_x64": "tea-mcp-cred-obot-{tag}-x86_64-unknown-linux-gnu.tar.gz"
+      }
+    },
+    {
       "name": "tea-memory",
       "className": "TeaMemory",
       "repo": "futuretea/tea-memory",

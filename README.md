@@ -7,6 +7,7 @@ Official Homebrew tap for `futuretea` CLI tools, distributing prebuilt native bi
 ```bash
 # Install directly without tapping first
 brew install futuretea/tap/tea-mcp
+brew install futuretea/tap/tea-mcp-cred-obot
 brew install futuretea/tap/tea-memory
 brew install futuretea/tap/tea-guard
 brew install futuretea/tap/tea-workflow
@@ -17,7 +18,7 @@ Or tap once and install by formula name:
 
 ```bash
 brew tap futuretea/tap
-brew install tea-mcp tea-memory tea-guard tea-workflow tea-lens
+brew install tea-mcp tea-mcp-cred-obot tea-memory tea-guard tea-workflow tea-lens
 ```
 
 ## Formulas
@@ -25,6 +26,7 @@ brew install tea-mcp tea-memory tea-guard tea-workflow tea-lens
 | Formula | Description | Repository |
 |---------|-------------|------------|
 | `tea-mcp` | Cross-platform Rust CLI client for the Model Context Protocol (MCP) | [futuretea/tea-mcp](https://github.com/futuretea/tea-mcp) |
+| `tea-mcp-cred-obot` | Standalone Obot device-code credential provider plugin for tea-mcp | [futuretea/tea-mcp](https://github.com/futuretea/tea-mcp) |
 | `tea-memory` | Local semantic memory service and CLI for AI coding agents | [futuretea/tea-memory](https://github.com/futuretea/tea-memory) |
 | `tea-guard` | Cross-language repository entropy control and architecture gate CLI | [futuretea/tea-guard](https://github.com/futuretea/tea-guard) |
 | `tea-workflow` | Declarative passive control-plane CLI for engineering delivery workflows | [futuretea/tea-workflow](https://github.com/futuretea/tea-workflow) |
