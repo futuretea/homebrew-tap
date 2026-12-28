@@ -10,13 +10,14 @@ brew install futuretea/tap/tea-mcp
 brew install futuretea/tap/tea-memory
 brew install futuretea/tap/tea-guard
 brew install futuretea/tap/tea-workflow
+brew install futuretea/tap/tea-lens
 ```
 
 Or tap once and install by formula name:
 
 ```bash
 brew tap futuretea/tap
-brew install tea-mcp tea-memory tea-guard tea-workflow
+brew install tea-mcp tea-memory tea-guard tea-workflow tea-lens
 ```
 
 ## Formulas
@@ -27,6 +28,7 @@ brew install tea-mcp tea-memory tea-guard tea-workflow
 | `tea-memory` | Local semantic memory service and CLI for AI coding agents | [futuretea/tea-memory](https://github.com/futuretea/tea-memory) |
 | `tea-guard` | Cross-language repository entropy control and architecture gate CLI | [futuretea/tea-guard](https://github.com/futuretea/tea-guard) |
 | `tea-workflow` | Declarative passive control-plane CLI for engineering delivery workflows | [futuretea/tea-workflow](https://github.com/futuretea/tea-workflow) |
+| `tea-lens` | Symbol-first code intelligence CLI and LSP daemon for AI coding agents | [futuretea/tea-lens](https://github.com/futuretea/tea-lens) |
 
 ## Maintenance
 
