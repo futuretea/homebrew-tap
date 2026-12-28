@@ -1,30 +1,30 @@
 class TeaMemory < Formula
   desc "Local semantic memory service and CLI for AI coding agents"
   homepage "https://github.com/futuretea/tea-memory"
-  version "0.2.3"
+  version "0.2.4"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/futuretea/tea-memory/releases/download/v0.2.3/tea-memory-v0.2.3-darwin-arm64.tar.gz"
-      sha256 "e313ee9392896a8c7295824ea9c752275eaae6ea02d8f82d11f5c92f17c0cdbf"
+      url "https://github.com/futuretea/tea-memory/releases/download/v0.2.4/tea-memory-v0.2.4-darwin-arm64.tar.gz"
+      sha256 "cc03228a8a99b9cc01faddf5b56eee71134222bd0b76bbe4986dae7667a444f9"
     end
 
     on_intel do
-      url "https://github.com/futuretea/tea-memory/releases/download/v0.2.3/tea-memory-v0.2.3-darwin-x64.tar.gz"
-      sha256 "6b8d483b8397e85bd92473bdc553146e57534cefa7b42db4a65f96f7396b9559"
+      url "https://github.com/futuretea/tea-memory/releases/download/v0.2.4/tea-memory-v0.2.4-darwin-x64.tar.gz"
+      sha256 "52fb0b6519af4e511fc9ced16aabd78c8a207f7ac0f1e8be89d342ee638d65a5"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/futuretea/tea-memory/releases/download/v0.2.3/tea-memory-v0.2.3-linux-arm64.tar.gz"
-      sha256 "51a6d91bfe390db03cef8c58adee535290e0b434abe4b8663364679301b5bc1c"
+      url "https://github.com/futuretea/tea-memory/releases/download/v0.2.4/tea-memory-v0.2.4-linux-arm64.tar.gz"
+      sha256 "af81a84f01a1e9c0bf981bc9a8bc040cd6bb5c1430c4a1727f0aa84d799919fa"
     end
 
     on_intel do
-      url "https://github.com/futuretea/tea-memory/releases/download/v0.2.3/tea-memory-v0.2.3-linux-x64.tar.gz"
-      sha256 "1c6ce6e91c6f183903654c2e07c0bd53cebeb024925e46017fcbb38a54b12fb5"
+      url "https://github.com/futuretea/tea-memory/releases/download/v0.2.4/tea-memory-v0.2.4-linux-x64.tar.gz"
+      sha256 "2606922c8803cb923fabeaca88512c8694597c3b152aeeca8c7293398f58f80d"
     end
   end
 
